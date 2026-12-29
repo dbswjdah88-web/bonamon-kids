@@ -17,9 +17,23 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1127053405891144');
 fbq('track', 'PageView');
-function trackApplyClick() {
-  try { fbq('track', 'Lead'); } catch (e) {}
+
+var __convFired = false;
+function conversionCallback() {
+  if (__convFired) return;
+  __convFired = true;
+  try {
+    fbq('track', 'CompleteRegistration');
+    fbq('track', 'Lead');
+  } catch (e) {}
+  var doneBanner = document.getElementById('lp-done-banner');
+  if (doneBanner) doneBanner.style.display = 'block';
 }
+window.addEventListener('message', function(e) {
+  if (typeof e.data === 'string' && e.data.indexOf('[conversion]') === 0) {
+    conversionCallback();
+  }
+}, false);
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1127053405891144&ev=PageView&noscript=1" /></noscript>
 
@@ -45,6 +59,7 @@ function trackApplyClick() {
   .page img { display: block; width: 100%; height: auto; }
   .page a { text-decoration: none; color: inherit; }
   .num { font-variant-numeric: tabular-nums; }
+  section { scroll-margin-top: 52px; }
 
   /* 1) 공식 마감 타이머 - 딥네이비 */
   .landing-deadline-bar {
@@ -129,15 +144,27 @@ function trackApplyClick() {
     font-size: 13.5px;
     color: #d1d5db;
     line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .hook-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 52px;
+    background: #e11d48;
+    color: #ffffff !important;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 10px;
   }
 
-  /* 공식 이미지 클릭 래퍼 */
   .img-link {
     display: block;
     width: 100%;
   }
 
-  /* 중간 소구 브릿지 (손해회피 1컷) */
+  /* 중간 소구 브릿지 */
   .bridge-strip {
     background: #fffdf5;
     border-top: 1px solid #f3e8c8;
@@ -249,7 +276,90 @@ function trackApplyClick() {
   .tistory-live-row .status.complete { color: #ff3b30; }
   .tistory-live-row .status.progress { color: #26364a; }
 
-  /* 최하단 푸터 */
+  /* 내장 텐핑 입력폼 섹션 */
+  .apply-sec {
+    padding: 26px 16px 28px;
+    background: #ffffff;
+  }
+  .apply-head {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .apply-kicker {
+    font-size: 13px;
+    font-weight: 800;
+    color: #e11d48;
+    margin-bottom: 4px;
+  }
+  .apply-head h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+    margin-bottom: 6px;
+  }
+  .apply-head p {
+    font-size: 13.5px;
+    color: #4b5563;
+  }
+  .form-card {
+    background: #f8f9fa;
+    border: 1.5px solid #d9dee3;
+    border-radius: 12px;
+    padding: 12px 10px;
+  }
+  .done-banner {
+    display: none;
+    background: #1d5c3f;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .direct-iframe {
+    width: 100%;
+    min-height: 460px;
+    border: 0;
+    display: block;
+    background: #ffffff;
+  }
+  .fallback-box {
+    display: none;
+    text-align: center;
+    padding: 18px 10px;
+  }
+  .fallback-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 54px;
+    background: #e11d48;
+    color: #ffffff !important;
+    font-size: 16.5px;
+    font-weight: 800;
+    border-radius: 10px;
+  }
+  .privacy-txt {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #6b7684;
+    line-height: 1.55;
+    text-align: center;
+  }
+  .alt-link {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #4b5563;
+    text-decoration: underline !important;
+  }
+
   footer {
     background: #f8f9fa;
     border-top: 1px solid #e5e8eb;
@@ -310,32 +420,33 @@ function trackApplyClick() {
   </header>
 
   <!-- 3. 광고 직결 손해회피 + 평생 추억 ESP 도입부 -->
-  <section class="hook-banner">
+  <section class="hook-banner" id="lp-top">
     <div class="hook-sub-top">4~13세(2015~2024년생) 나이 제한 · 보호자 30초 접수</div>
     <h1>사춘기 오면 사진 안 찍어줍니다<br><span>지금 이 예쁜 나이, 평생 화보로 남기세요</span></h1>
     <p class="hook-points">
       전문 헤어·메이크업 제공 · 평생 소장 화보 보정본 · 아이 이름 정식 수록
     </p>
+    <a href="#lp-apply" class="hook-cta">아래에서 30초 바로 접수하기 ↓</a>
   </section>
 
-  <!-- 4. 텐핑 공식 상세 이미지 #1 (WHO'S NEXT + 1분 지원 버튼 + 특별한 3가지 혜택) -->
-  <a href="https://kerion.info/t8hh9dpfhh" class="img-link" onclick="trackApplyClick()">
+  <!-- 4. 텐핑 공식 상세 이미지 #1 -->
+  <a href="#lp-apply" class="img-link">
     <img src="images/tp_sec1_hero.jpg" alt="우리 아이의 반짝이는 지금, 가장 예쁜 화보로 기억하세요">
   </a>
 
-  <!-- 5. 중간 소구 브릿지 (손해회피) -->
+  <!-- 5. 중간 소구 브릿지 -->
   <section class="bridge-strip">
     <div class="b-kicker">폰 앨범엔 5,000장 · 정작 꺼내 볼 화보는 0권</div>
     <h2>조금만 더 커도 카메라를 피합니다<br>나이 지나기 전 평생 추억을 선물하세요</h2>
     <p>남아·여아 성별 무관 · 보호자 연락처로 30초 접수 후 서울 개별 오디션 안내</p>
   </section>
 
-  <!-- 6. 텐핑 공식 매거진 3단 실사 컷 (찰칵 + 잡지 펼침면 + 잡지 든 여아) -->
-  <a href="https://kerion.info/t8hh9dpfhh" class="img-link" onclick="trackApplyClick()">
+  <!-- 6. 텐핑 공식 매거진 3단 실사 컷 -->
+  <a href="#lp-apply" class="img-link">
     <img src="images/tp_star3.png" alt="보나몽 키즈 매거진 실제 촬영 및 화보 컷">
   </a>
 
-  <!-- 7. 텐핑 공식 상세 이미지 #2 (차별점 + 매거진 3권 + 화보 보정본 6장 + 20여 개 협찬사) -->
+  <!-- 7. 텐핑 공식 상세 이미지 #2 -->
   <img src="images/tp_sec2_body.jpg" alt="정식 매거진 지면 데뷔, 평생 소장 화보 보정본, 브랜드 협업 연계 및 실제 화보">
 
   <!-- 8. 공식 딥네이비 실시간 보호자 접수 현황 -->
@@ -356,30 +467,71 @@ function trackApplyClick() {
     </div>
   </section>
 
-  <!-- 9. 텐핑 공식 상세 이미지 #3 (STEP 1~3 + 고민하는 사이 + 1분 만에 지원하기 버튼) -->
-  <a href="https://kerion.info/t8hh9dpfhh" class="img-link" onclick="trackApplyClick()">
+  <!-- 9. 텐핑 공식 상세 이미지 #3 -->
+  <a href="#lp-apply" class="img-link">
     <img src="images/tp_sec3_step.jpg" alt="간편 지원 절차 및 1분 만에 지원하기">
   </a>
 
-  <!-- 10. 하단 푸터 (대가 고지 및 공식 사업자 정보) -->
+  <!-- 10. 페이지 이동 없이 바로 접수! 텐핑 공식 입력폼 내장 -->
+  <section class="apply-sec" id="lp-apply">
+    <div class="apply-head">
+      <div class="apply-kicker">2015~2024년생(4~13세) 보호자 온라인 접수</div>
+      <h2>페이지 이동 없이 바로 30초 접수</h2>
+      <p>자녀 이름 · 보호자 연락처 · 성별 · 출생연도만 입력하면 완료됩니다.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="done-banner" id="lp-done-banner">
+        접수가 정상적으로 완료되었습니다. 담당자가 서울 개별 오디션 일정을 안내드립니다.
+      </div>
+
+      <div id="tp-script-wrap">
+        <tenping class="adsbytenping"
+          style="width:100%; margin:0 auto; display:block;"
+          tenping-ad-type="CInmlFSNPJoo9rBMK%2brlTg%3d%3d"
+          tenping-ad-client="ZLXN97aJy6hgbOsR5%2fkltIZ%2bOIac3RGj97PTB5Zb7MVbFwMhDtI70uDLabhuzT4t"
+          tenping-ad-campaign="2026070912190001"
+          tenping-ad-distributionAddID="2026122919360002"
+          tenping-ad-contain_image="false"
+          tenping-ad-contain_logo="false"
+          tenping-ad-contain_Plugin="false"
+          tenping-ad-contain_TpCall="false"
+          tenping-ad-theme="default"
+          tenping-ad-contain_privacy="false"></tenping>
+      </div>
+      <div id="tp-direct-wrap"></div>
+
+      <div class="fallback-box js-fallback">
+        <a href="https://kerion.info/t8hh9dpfhh" class="fallback-btn">보나몽 공식 페이지에서 바로 접수하기</a>
+      </div>
+
+      <p class="privacy-txt">
+        작성해 주신 정보는 오디션 안내 및 상담 진행 외 다른 용도로 사용되지 않습니다. 보호자 직접 신청 필수(자녀 본인 신청 시 상담 불가).
+      </p>
+      <a href="https://kerion.info/t8hh9dpfhh" class="alt-link">입력폼이 보이지 않으면 공식 접수 페이지로 이동</a>
+    </div>
+  </section>
+
+  <!-- 11. 하단 푸터 -->
   <footer>
     <strong>안내 및 유의사항</strong>
     · 이 글은 텐핑 소문내기 활동으로 광고업체로부터 경제적 대가를 받습니다.<br>
     · 주관: 플로르방송제작사 (서울특별시 강남구 테헤란로27길 8-4, 늘봄빌딩 4층 / 대표자 이경애 / 사업자번호 669-88-01700)<br>
-    · 2015~2024년생(4~13세) 보호자 직접 접수 필수이며(자녀 본인 접수 시 상담 불가), 온라인 접수 후 서울 개별 오디션 일정이 안내됩니다.
+    · 2015~2024년생(4~13세) 보호자 직접 접수 필수이며, 온라인 접수 후 서울 개별 오디션 일정이 안내됩니다.
   </footer>
 
-  <!-- 하단 고정 CTA 바 -->
-  <div class="bar">
-    <a href="https://kerion.info/t8hh9dpfhh" onclick="trackApplyClick()">4~13세 마감 전 30초 온라인 접수하기</a>
+  <!-- 하단 고정 CTA 바 (상단/입력폼 구간에서는 자동 숨김) -->
+  <div class="bar" id="lp-bar">
+    <a href="#lp-apply">4~13세 마감 전 30초 바로 접수하기</a>
   </div>
 
 </article>
 
+<script async src="https://ads.tenping.kr/scripts/adsbytenping.min.js"></script>
 <script>
 (function () {
   "use strict";
-  // 마감 카운트다운 (매일 자정 기준)
+  // 마감 카운트다운
   var hh = document.getElementById("deadlineHH");
   var mm = document.getElementById("deadlineMM");
   var ss = document.getElementById("deadlineSS");
@@ -407,7 +559,7 @@ function trackApplyClick() {
     requestAnimationFrame(updateCountdown);
   }
 
-  // 실시간 신청현황 롤링 (딥네이비)
+  // 실시간 신청현황 롤링
   var applicants = [
     { name: "김** (서울)", phone: "010-9***-****", status: "접수완료", statusClass: "complete" },
     { name: "이** (경기)", phone: "010-4***-****", status: "접수완료", statusClass: "complete" },
@@ -467,6 +619,63 @@ function trackApplyClick() {
     });
     window.addEventListener("resize", function () { isMoving = false; resetTransform(); });
     window.addEventListener("pagehide", stopTimer);
+  }
+
+  // 텐핑 입력폼 단일 마운트 + 중복 방지 안전 로직
+  var directMounted = false;
+  var scriptWrap = document.getElementById("tp-script-wrap");
+  var directWrap = document.getElementById("tp-direct-wrap");
+
+  if (scriptWrap && "MutationObserver" in window) {
+    new MutationObserver(function () {
+      if (scriptWrap.querySelector("iframe") && directWrap) {
+        directWrap.innerHTML = "";
+        directMounted = false;
+      }
+    }).observe(scriptWrap, { childList: true, subtree: true });
+  }
+
+  setTimeout(function () {
+    var tp = document.querySelector(".adsbytenping");
+    var hasScriptIframe = !!(tp && tp.querySelector("iframe") && tp.offsetHeight >= 80);
+    if (!hasScriptIframe && !directMounted) {
+      if (scriptWrap) scriptWrap.innerHTML = "";
+      window.tenpingscript = "done";
+      directMounted = true;
+      var ref = encodeURIComponent(location.href);
+      var oriref = encodeURIComponent(document.referrer || "");
+      var directSrc = "https://ads.tenping.kr/adbox/showadbox?MemberID=ZLXN97aJy6hgbOsR5%2fkltIZ%2bOIac3RGj97PTB5Zb7MVbFwMhDtI70uDLabhuzT4t&ADType=CInmlFSNPJoo9rBMK%2brlTg%3d%3d&ADDisplayType=null&CampaignID=2026070912190001&IsContainImage=false&IsContainLogo=false&IsContainPlugin=false&IsContainTpCall=false&IsContainPrivacy=false&DistributionAddID=2026122919360002&theme=default&ref=" + ref + "&oriref=" + oriref + "&ADSeq=0";
+      var ifr = document.createElement("iframe");
+      ifr.src = directSrc;
+      ifr.className = "direct-iframe";
+      ifr.title = "보나몽 온라인 접수 입력폼";
+      ifr.setAttribute("scrolling", "yes");
+      ifr.onerror = function () {
+        var fb = document.querySelector(".js-fallback");
+        if (fb) fb.style.display = "block";
+      };
+      directWrap.appendChild(ifr);
+      setTimeout(function () {
+        if (ifr.offsetHeight < 80) {
+          var fb = document.querySelector(".js-fallback");
+          if (fb) fb.style.display = "block";
+        }
+      }, 2500);
+    }
+  }, 3500);
+
+  // 하단 고정 바: 최상단/입력폼 구간에서 자동 숨김
+  var bar = document.getElementById("lp-bar");
+  var vis = {};
+  if ("IntersectionObserver" in window && bar) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { vis[en.target.id] = en.isIntersecting; });
+      bar.style.display = (vis["lp-top"] || vis["lp-apply"]) ? "none" : "block";
+    }, { threshold: 0.1 });
+    ["lp-top", "lp-apply"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
   }
 })();
 </script>
