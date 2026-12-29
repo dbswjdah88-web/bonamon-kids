@@ -100,14 +100,11 @@ window.addEventListener('message', function(e) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 18px;
+    padding: 11px 18px;
     background: #ffffff;
     border-bottom: 1px solid #f0f1f3;
   }
-  .brand-header img {
-    width: 96px;
-    height: auto;
-  }
+  .brand-header img { width: 92px; height: auto; }
   .brand-age {
     font-size: 12.5px;
     font-weight: 700;
@@ -117,52 +114,119 @@ window.addEventListener('message', function(e) {
     border-radius: 999px;
   }
 
-  /* 광고 직결 손해회피 + 추억 ESP 브릿지 배너 */
+  /* 광고 직결 손해회피 + 추억 ESP 도입부 (컴팩트하게 1화면 안에 폼까지 유도!) */
   .hook-banner {
     background: #141923;
     color: #ffffff;
-    padding: 24px 20px 22px;
+    padding: 20px 18px 18px;
     text-align: center;
   }
   .hook-sub-top {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     color: #ffd43b;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   .hook-banner h1 {
-    font-size: clamp(23px, 6.5vw, 27px);
+    font-size: clamp(22px, 6.2vw, 26px);
     font-weight: 800;
     line-height: 1.32;
     letter-spacing: -0.04em;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  .hook-banner h1 span {
-    color: #ffd43b;
-  }
+  .hook-banner h1 span { color: #ffd43b; }
   .hook-points {
     font-size: 13.5px;
     color: #d1d5db;
-    line-height: 1.55;
-    margin-bottom: 16px;
+    line-height: 1.5;
   }
-  .hook-cta {
-    display: inline-flex;
+
+  /* 최상단 바로 아래 내장 텐핑 입력폼 섹션 (스크롤 이탈 최소화!) */
+  .apply-sec {
+    padding: 20px 14px 22px;
+    background: #ffffff;
+    border-bottom: 8px solid #f2f4f6;
+  }
+  .apply-head {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .apply-kicker {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #e11d48;
+    margin-bottom: 3px;
+  }
+  .apply-head h2 {
+    font-size: 21px;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1.32;
+    letter-spacing: -0.035em;
+    margin-bottom: 5px;
+  }
+  .apply-head p {
+    font-size: 13.2px;
+    color: #4b5563;
+  }
+  .form-card {
+    background: #f8f9fa;
+    border: 1.5px solid #d9dee3;
+    border-radius: 12px;
+    padding: 10px 8px;
+  }
+  .done-banner {
+    display: none;
+    background: #1d5c3f;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .direct-iframe {
+    width: 100%;
+    min-height: 440px;
+    border: 0;
+    display: block;
+    background: #ffffff;
+  }
+  .fallback-box {
+    display: none;
+    text-align: center;
+    padding: 16px 8px;
+  }
+  .fallback-btn {
+    display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 52px;
+    height: 54px;
     background: #e11d48;
     color: #ffffff !important;
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 800;
     border-radius: 10px;
   }
-
-  .img-link {
-    display: block;
-    width: 100%;
+  .privacy-txt {
+    margin-top: 10px;
+    font-size: 11.8px;
+    color: #6b7684;
+    line-height: 1.5;
+    text-align: center;
   }
+  .alt-link {
+    display: block;
+    margin-top: 8px;
+    text-align: center;
+    font-size: 12px;
+    color: #6b7684;
+    text-decoration: underline !important;
+  }
+
+  .img-link { display: block; width: 100%; }
 
   /* 중간 소구 브릿지 */
   .bridge-strip {
@@ -186,10 +250,7 @@ window.addEventListener('message', function(e) {
     letter-spacing: -0.035em;
     margin-bottom: 8px;
   }
-  .bridge-strip p {
-    font-size: 14.2px;
-    color: #4b5563;
-  }
+  .bridge-strip p { font-size: 14px; color: #4b5563; }
 
   /* 공식 딥네이비 실시간 신청현황 섹션 */
   .live-sec {
@@ -276,90 +337,6 @@ window.addEventListener('message', function(e) {
   .tistory-live-row .status.complete { color: #ff3b30; }
   .tistory-live-row .status.progress { color: #26364a; }
 
-  /* 내장 텐핑 입력폼 섹션 */
-  .apply-sec {
-    padding: 26px 16px 28px;
-    background: #ffffff;
-  }
-  .apply-head {
-    text-align: center;
-    margin-bottom: 14px;
-  }
-  .apply-kicker {
-    font-size: 13px;
-    font-weight: 800;
-    color: #e11d48;
-    margin-bottom: 4px;
-  }
-  .apply-head h2 {
-    font-size: 22px;
-    font-weight: 800;
-    color: #111111;
-    line-height: 1.35;
-    letter-spacing: -0.035em;
-    margin-bottom: 6px;
-  }
-  .apply-head p {
-    font-size: 13.5px;
-    color: #4b5563;
-  }
-  .form-card {
-    background: #f8f9fa;
-    border: 1.5px solid #d9dee3;
-    border-radius: 12px;
-    padding: 12px 10px;
-  }
-  .done-banner {
-    display: none;
-    background: #1d5c3f;
-    color: #ffffff;
-    border-radius: 8px;
-    padding: 14px;
-    text-align: center;
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-  .direct-iframe {
-    width: 100%;
-    min-height: 460px;
-    border: 0;
-    display: block;
-    background: #ffffff;
-  }
-  .fallback-box {
-    display: none;
-    text-align: center;
-    padding: 18px 10px;
-  }
-  .fallback-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 54px;
-    background: #e11d48;
-    color: #ffffff !important;
-    font-size: 16.5px;
-    font-weight: 800;
-    border-radius: 10px;
-  }
-  .privacy-txt {
-    margin-top: 12px;
-    font-size: 12px;
-    color: #6b7684;
-    line-height: 1.55;
-    text-align: center;
-  }
-  .alt-link {
-    display: block;
-    margin-top: 10px;
-    text-align: center;
-    font-size: 12.5px;
-    color: #4b5563;
-    text-decoration: underline !important;
-  }
-
   footer {
     background: #f8f9fa;
     border-top: 1px solid #e5e8eb;
@@ -370,7 +347,7 @@ window.addEventListener('message', function(e) {
   }
   footer strong { display: block; color: #333d4b; margin-bottom: 5px; font-size: 12.2px; }
 
-  /* 하단 고정 CTA 바 */
+  /* 하단 고정 CTA 바 (상단 입력폼 구간에서는 자동 숨김, 아래 상세 볼 때만 위로 이동 버튼 표시) */
   .bar {
     position: fixed;
     left: 50%;
@@ -382,6 +359,7 @@ window.addEventListener('message', function(e) {
     background: rgba(255, 255, 255, 0.96);
     border-top: 1px solid #e5e8eb;
     z-index: 60;
+    display: none;
   }
   .bar a {
     display: flex;
@@ -419,65 +397,21 @@ window.addEventListener('message', function(e) {
     <span class="brand-age">2015~2024년생(4~13세) 접수 중</span>
   </header>
 
-  <!-- 3. 광고 직결 손해회피 + 평생 추억 ESP 도입부 -->
+  <!-- 3. 광고 직결 손해회피 + 추억 ESP 도입부 -->
   <section class="hook-banner" id="lp-top">
     <div class="hook-sub-top">4~13세(2015~2024년생) 나이 제한 · 보호자 30초 접수</div>
     <h1>사춘기 오면 사진 안 찍어줍니다<br><span>지금 이 예쁜 나이, 평생 화보로 남기세요</span></h1>
     <p class="hook-points">
-      전문 헤어·메이크업 제공 · 평생 소장 화보 보정본 · 아이 이름 정식 수록
+      모델 꿈이 아니어도 OK · 전문 헤어·메이크업 · 평생 소장 화보 보정본
     </p>
-    <a href="#lp-apply" class="hook-cta">아래에서 30초 바로 접수하기 ↓</a>
   </section>
 
-  <!-- 4. 텐핑 공식 상세 이미지 #1 -->
-  <a href="#lp-apply" class="img-link">
-    <img src="images/tp_sec1_hero.jpg" alt="우리 아이의 반짝이는 지금, 가장 예쁜 화보로 기억하세요">
-  </a>
-
-  <!-- 5. 중간 소구 브릿지 -->
-  <section class="bridge-strip">
-    <div class="b-kicker">폰 앨범엔 5,000장 · 정작 꺼내 볼 화보는 0권</div>
-    <h2>조금만 더 커도 카메라를 피합니다<br>나이 지나기 전 평생 추억을 선물하세요</h2>
-    <p>남아·여아 성별 무관 · 보호자 연락처로 30초 접수 후 서울 개별 오디션 안내</p>
-  </section>
-
-  <!-- 6. 텐핑 공식 매거진 3단 실사 컷 -->
-  <a href="#lp-apply" class="img-link">
-    <img src="images/tp_star3.png" alt="보나몽 키즈 매거진 실제 촬영 및 화보 컷">
-  </a>
-
-  <!-- 7. 텐핑 공식 상세 이미지 #2 -->
-  <img src="images/tp_sec2_body.jpg" alt="정식 매거진 지면 데뷔, 평생 소장 화보 보정본, 브랜드 협업 연계 및 실제 화보">
-
-  <!-- 8. 공식 딥네이비 실시간 보호자 접수 현황 -->
-  <section class="live-sec">
-    <div class="live-note">오늘 접수 인원 마감 전 · <b>4~13세 보호자 실시간 신청 현황</b></div>
-    <div class="tistory-live-wrap">
-      <div class="tistory-live-title">
-        <span class="live-circle"></span>실시간 보호자 접수 현황
-      </div>
-      <div class="tistory-live-header">
-        <span>보호자</span>
-        <span>연락처</span>
-        <span>진행상태</span>
-      </div>
-      <div class="tistory-live-window">
-        <div class="tistory-live-list" id="tistoryLiveList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. 텐핑 공식 상세 이미지 #3 -->
-  <a href="#lp-apply" class="img-link">
-    <img src="images/tp_sec3_step.jpg" alt="간편 지원 절차 및 1분 만에 지원하기">
-  </a>
-
-  <!-- 10. 페이지 이동 없이 바로 접수! 텐핑 공식 입력폼 내장 -->
+  <!-- 4. 상단 바로 배치! 텐핑 공식 입력폼 (첫 화면 스크롤 직후 즉시 노출!) -->
   <section class="apply-sec" id="lp-apply">
     <div class="apply-head">
       <div class="apply-kicker">2015~2024년생(4~13세) 보호자 온라인 접수</div>
       <h2>우리 아이 화보 오디션 신청하기</h2>
-      <p>자녀 이름 · 보호자 연락처 · 성별 · 출생연도만 입력하면 30초 만에 완료됩니다.</p>
+      <p>자녀 이름 · 보호자 연락처 · 성별 · 출생연도 입력 후 서울 개별 오디션 안내</p>
     </div>
 
     <div class="form-card">
@@ -512,6 +446,49 @@ window.addEventListener('message', function(e) {
     </div>
   </section>
 
+  <!-- 5. 공식 딥네이비 실시간 보호자 접수 현황 (폼 바로 아래 신뢰 보강!) -->
+  <section class="live-sec">
+    <div class="live-note">오늘 접수 인원 마감 전 · <b>4~13세 보호자 실시간 신청 현황</b></div>
+    <div class="tistory-live-wrap">
+      <div class="tistory-live-title">
+        <span class="live-circle"></span>실시간 보호자 접수 현황
+      </div>
+      <div class="tistory-live-header">
+        <span>보호자</span>
+        <span>연락처</span>
+        <span>진행상태</span>
+      </div>
+      <div class="tistory-live-window">
+        <div class="tistory-live-list" id="tistoryLiveList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 텐핑 공식 상세 이미지 #1 -->
+  <a href="#lp-apply" class="img-link">
+    <img src="images/tp_sec1_hero.jpg" alt="우리 아이의 반짝이는 지금, 가장 예쁜 화보로 기억하세요">
+  </a>
+
+  <!-- 7. 중간 소구 브릿지 -->
+  <section class="bridge-strip">
+    <div class="b-kicker">폰 앨범엔 5,000장 · 정작 꺼내 볼 화보는 0권</div>
+    <h2>조금만 더 커도 카메라를 피합니다<br>나이 지나기 전 평생 추억을 선물하세요</h2>
+    <p>남아·여아 성별 무관 · 보호자 연락처로 30초 접수 후 서울 개별 오디션 안내</p>
+  </section>
+
+  <!-- 8. 텐핑 공식 매거진 3단 실사 컷 -->
+  <a href="#lp-apply" class="img-link">
+    <img src="images/tp_star3.png" alt="보나몽 키즈 매거진 실제 촬영 및 화보 컷">
+  </a>
+
+  <!-- 9. 텐핑 공식 상세 이미지 #2 (화보 6장 + 20개 협찬사) -->
+  <img src="images/tp_sec2_body.jpg" alt="정식 매거진 지면 데뷔, 평생 소장 화보 보정본, 브랜드 협업 연계 및 실제 화보">
+
+  <!-- 10. 텐핑 공식 상세 이미지 #3 (STEP 1~3) -->
+  <a href="#lp-apply" class="img-link">
+    <img src="images/tp_sec3_step.jpg" alt="간편 지원 절차 및 1분 만에 지원하기">
+  </a>
+
   <!-- 11. 하단 푸터 -->
   <footer>
     <strong>안내 및 유의사항</strong>
@@ -520,9 +497,9 @@ window.addEventListener('message', function(e) {
     · 2015~2024년생(4~13세) 보호자 직접 접수 필수이며, 온라인 접수 후 서울 개별 오디션 일정이 안내됩니다.
   </footer>
 
-  <!-- 하단 고정 CTA 바 (상단/입력폼 구간에서는 자동 숨김) -->
+  <!-- 하단 고정 CTA 바 (상단 입력폼 벗어나서 상세 이미지 볼 때만 표시 → 클릭 시 상단 폼으로 즉시 이동) -->
   <div class="bar" id="lp-bar">
-    <a href="#lp-apply">4~13세 마감 전 30초 바로 접수하기</a>
+    <a href="#lp-apply">4~13세 마감 전 30초 바로 신청하기 ↑</a>
   </div>
 
 </article>
@@ -531,7 +508,6 @@ window.addEventListener('message', function(e) {
 <script>
 (function () {
   "use strict";
-  // 마감 카운트다운
   var hh = document.getElementById("deadlineHH");
   var mm = document.getElementById("deadlineMM");
   var ss = document.getElementById("deadlineSS");
@@ -559,7 +535,6 @@ window.addEventListener('message', function(e) {
     requestAnimationFrame(updateCountdown);
   }
 
-  // 실시간 신청현황 롤링
   var applicants = [
     { name: "김** (서울)", phone: "010-9***-****", status: "접수완료", statusClass: "complete" },
     { name: "이** (경기)", phone: "010-4***-****", status: "접수완료", statusClass: "complete" },
@@ -664,7 +639,7 @@ window.addEventListener('message', function(e) {
     }
   }, 3500);
 
-  // 하단 고정 바: 최상단/입력폼 구간에서 자동 숨김
+  // 하단 고정 바: 상단/입력폼 구간 벗어나서 아래 상세 이미지 볼 때만 표시
   var bar = document.getElementById("lp-bar");
   var vis = {};
   if ("IntersectionObserver" in window && bar) {
